@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { PROJECTS, projectNav, projectsByKind, unknownProjectTechIds } from './projects'
 
 describe('PROJECTS', () => {
-  it('has exactly 11 projects', () => {
-    expect(PROJECTS).toHaveLength(11)
+  it('has exactly 12 projects', () => {
+    expect(PROJECTS).toHaveLength(12)
   })
-  it('has 5 academic and 6 professional', () => {
-    expect(PROJECTS.filter((p) => p.kind === 'academic')).toHaveLength(5)
+  it('has 6 academic and 6 professional', () => {
+    expect(PROJECTS.filter((p) => p.kind === 'academic')).toHaveLength(6)
     expect(PROJECTS.filter((p) => p.kind === 'professional')).toHaveLength(6)
   })
   it('has unique ids', () => {
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(11)
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(12)
   })
   it('order is unique within each kind', () => {
     for (const kind of ['academic', 'professional'] as const) {
@@ -42,7 +42,7 @@ describe('PROJECTS', () => {
 describe('projectsByKind', () => {
   it('returns academic projects sorted ascending by order', () => {
     const r = projectsByKind('academic')
-    expect(r).toHaveLength(5)
+    expect(r).toHaveLength(6)
     expect(r.map((p) => p.order)).toEqual(
       [...r.map((p) => p.order)].sort((a, b) => a - b),
     )
